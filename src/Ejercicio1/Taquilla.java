@@ -1,30 +1,21 @@
 package Ejercicio1;
 
 public class Taquilla {
-    private int inventario;
+    public int inventario;
     private boolean disponible = false;
 
-    public Taquilla() {
-        this.inventario = 20;
-
+    public Taquilla(int inventario) {
+        this.inventario = inventario;
     }
 
     public synchronized void comprarEntradas(String cliente, int cantidad) {
 
-        while(disponible) {
-            try{
-                wait();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
         if (cantidad <= inventario) {
             inventario -= cantidad;
             System.out.println(cliente + " ha comprado " + cantidad + " entradas. Entradas restantes: " + inventario);
+            return;
         } else {
             System.out.println(cliente + " no puede comprar " + cantidad + " entradas. Entradas restantes: " + inventario);
         }
-        disponible = true;
-        notifyAll();
     }
 }
